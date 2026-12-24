@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سما خاصة بينا</title>
+<meta name="claude:search" content="صفحة هدية رومانسية بالعربي: نجوم على شكل قلب، كل نجمة تفتح كلمة حلوة، وفي الآخر خط يربطهم وتظهر رسالة كبيرة.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#101341;--low:#3a1d5c;--star:#ffd978;--rose:#ff6f9f;--ink:#fff6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--sky) radial-gradient(120% 80% at 50% 110%,var(--low),transparent) fixed;color:var(--ink);font-family:Tajawal,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:hidden;text-align:center}
+h1{font:500 2.3rem El Messiri,sans-serif}
+#hint{opacity:.8;min-height:1.5em}
+#sky{position:relative;width:min(92vw,440px,62vh);aspect-ratio:1}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#line{fill:none;stroke:var(--rose);stroke-width:.7;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--rose));stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease-in-out}
+.done #line{stroke-dashoffset:0}
+.s{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;color:var(--star);font-size:28px;cursor:pointer;animation:tw 2.4s ease-in-out infinite;transition:color .3s}
+.s.on{color:var(--rose);animation:none;text-shadow:0 0 12px var(--rose)}
+.s:focus-visible,button:focus-visible{outline:2px solid var(--ink);border-radius:50%}
+@keyframes tw{50%{transform:scale(1.3);text-shadow:0 0 14px var(--star)}}
+#word{min-height:4.4em;max-width:22em;font:500 1.35rem/1.6 El Messiri,sans-serif}
+.in{animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#letter{position:fixed;inset:0;display:none;place-items:center;padding:24px;background:#101341ee;overflow:auto}
+#gate{position:fixed;inset:0;z-index:9;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:1.2rem}
+#gate input,#gate button{font:500 1.1rem Tajawal,sans-serif;padding:10px 22px;border-radius:30px;border:1px solid var(--star);background:none;color:var(--ink);text-align:center}
+#letter.show{display:grid;animation:in 1s}
+#letter div{max-width:26em;font-size:1.15rem;line-height:2}
+#letter h2{font:500 2.6rem El Messiri,sans-serif;color:var(--rose)}
+#letter button{margin-top:20px;padding:10px 26px;border:1px solid var(--star);border-radius:30px;background:none;color:var(--star);font:500 1rem Tajawal,sans-serif;cursor:pointer}
+.dot{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;z-index:-1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate"><label for="pw">اكتبي الباسورد يا سمسم 🔒</label><input id="pw" type="password" inputmode="numeric" autocomplete="off"><button id="go">افتحي السما</button><p id="err" aria-live="polite"></p></div>
+<h1>سما خاصة بينا</h1>
+<p id="hint">يا سمسم، دوسي على كل نجمة</p>
+<div id="sky"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="line" pathLength="1"/></svg></div>
+<p id="word" aria-live="polite"></p>
+<section id="letter" aria-label="رسالتي ليكي"><div>
+<h2>الرسالة الكبيرة 💌</h2>
+<p>بصي بقى يا مراتي يامزه انتي، أنا كنت عايز أعملك حاجة مختلفة، حاجة تفتحيها وتبتسمي، وتحسي إن كل تفصيلة فيها معمولة عشان تفرحك.<br>
+إنتي من الناس اللي وجودهم بيخلي اليوم ألطف، والكلام معاهم بيبقى خفيف وحلو، ومن غير ما نحس الوقت بيجري.<br>
+بحب طريقتك، وعفويتك، وتفاصيلك الصغيرة اللي يمكن إنتي مش بتاخدي بالك منها، بس هي اللي بتخليكي مميزة.<br>
+واللعبة دي مش مجرد لعبة، دي طريقة مختلفة أقولك بيها إنك غالية عندي، وإن ابتسامتك تفرق معايا، وإن نفسي أشوفك مبسوطة دايمًا.<br>
+ولو قدرت أخليكي تبتسمي حتى ابتسامة صغيرة، يبقى اللعبة دي نجحت فعلًا.<br>
+وآخر حاجة… إنتي أحلى حاجة في اللعبة كلها. ❤️</p>
+<p style="color:var(--star)">هاني</p>
+<button id="back">شوفي قلبنا في السما</button>
+</div></section>
+<script>
+const words=[
+"إيه الجمال اللي فاتح اللعبة ده؟ 😂❤️",
+"إنتي تحفههههههههههه زيادة عن اللزوم.",
+"يا مزاجك الحلو إنتي يامزه",
+"هو القمر بيلعب ألعاب عادي كده؟",
+"إيه الحلاوه دي كلها مش قادر",
+"ضحكتك لوحدها بالدنيا",
+"إنتي حكاية حلوة لوحدك.",
+"كل ده جمال في شخص واحد؟",
+"طب استني، لسه المفاجآت مخلصتش.",
+"يا بخت اللعبة بيكي.",
+"إنتي أحلى حد في دنيتي",
+"الرسالة الجاية أحلى من دي.",
+"خلاص قربنا من المفاجأة.",
+"جاهزة للرسالة الكبيرة؟ ❤️"];
+const sky=document.getElementById('sky'),word=document.getElementById('word'),hint=document.getElementById('hint'),letter=document.getElementById('letter');
+let found=0,d='';
+words.forEach((_,i)=>{
+  const t=Math.PI*2*i/words.length;
+  const x=50+2.75*16*Math.sin(t)**3;
+  const y=46-2.75*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  d+=(i?'L':'M')+x+' '+y;
+  const b=document.createElement('button');
+  b.className='s';b.textContent='★';b.setAttribute('aria-label','نجمة '+(i+1));
+  b.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-Math.random()*2.4}s`;
+  b.onclick=()=>{
+    if(!b.classList.contains('on')){b.classList.add('on');b.i=found++;}
+    word.textContent=words[b.i];
+    word.className='';void word.offsetWidth;word.className='in';
+    hint.textContent=found<words.length?`فاضل ${words.length-found} نجمة`:'بصي للسما...';
+    if(found===words.length&&!sky.classList.contains('done')){
+      sky.classList.add('done');
+      setTimeout(()=>letter.classList.add('show'),5000);
+    }
+  };
+  sky.appendChild(b);
+});
+document.getElementById('line').setAttribute('d',d+'Z');
+const gate=document.getElementById('gate'),pw=document.getElementById('pw');
+function unlock(){
+  const v=pw.value.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  if(v==='12112026')gate.remove();else document.getElementById('err').textContent='الباسورد مش صح، جربي تاني';
+}
+document.getElementById('go').onclick=unlock;
+pw.onkeydown=e=>{if(e.key==='Enter')unlock()};
+document.getElementById('back').onclick=()=>{letter.classList.remove('show');hint.textContent='ده قلبنا يا سمسم'};
+for(let i=0;i<70;i++){const s=document.createElement('i');s.className='dot';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${Math.random()*.7}`;document.body.appendChild(s)}
+</script>
+</body>
+</html>
